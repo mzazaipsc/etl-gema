@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+
+ext {
+    commonsCsv = '1.14.1'
+    json = '20260522'
+    slf4jVersion = '2.0.17'
+    junitVersion = '6.0.0'
+    mockitoVersion = '5.23.0'
+    log4jVersion = '2.25.1'
+    caffeine = '3.2.4'
+}
+
+dependencies {
+
+    implementation "org.apache.commons:commons-csv:${commonsCsv}"
+    implementation "org.json:json:${json}"
+    implementation "org.slf4j:slf4j-api:${slf4jVersion}"
+    implementation "org.apache.logging.log4j:log4j-slf4j2-impl:${log4jVersion}"
+    implementation("com.github.ben-manes.caffeine:caffeine:${caffeine}")
+
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testImplementation "org.junit.platform:junit-platform-suite"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
